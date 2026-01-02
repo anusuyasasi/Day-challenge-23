@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notes App (CRUD)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== Reset & Body ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== App Container ===== */
+.app {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== Title ===== */
+.app h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #2c6fb5;
+}
+
+/* ===== Textarea ===== */
+textarea {
+  width: 100%;
+  height: 90px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+}
+
+/* ===== Add Button ===== */
+.add-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(to right, #36d1dc, #5b86e5);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ===== Notes List ===== */
+.notes {
+  margin-top: 20px;
+}
+
+/* ===== Single Note Card ===== */
+.note {
+  background: #f9f9f9;
+  border-left: 6px solid #5b86e5;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.note p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ===== Action Buttons ===== */
+.actions {
+  text-align: right;
+}
+
+.edit-btn {
+  background: #f9a825;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.delete-btn {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== Mobile Friendly ===== */
+@media (max-width: 480px) {
+  .app {
+    padding: 15px;
+  }
+
+  textarea {
+    height: 80px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <h2>📝 Notes App (CRUD)</h2>
+
+  <textarea id="noteInput" placeholder="Write your note here..."></textarea>
+  <button class="add-btn" onclick="addNote()">Add Note</button>
+
+  <div class="notes" id="notesList"></div>
+</div>
+
+<script>
+let notes = [];
+let editIndex = null;
+
+// CREATE & UPDATE
+function addNote() {
+  const input = document.getElementById("noteInput");
+  const text = input.value.trim();
+
+  if (text === "") {
+    alert("Please write a note");
+    return;
+  }
+
+  if (editIndex === null) {
+    notes.push(text);
+  } else {
+    notes[editIndex] = text;
+    editIndex = null;
+  }
+
+  input.value = "";
+  displayNotes();
+}
+
+// READ
+function displayNotes() {
+  const list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  notes.forEach((note, index) => {
+    list.innerHTML += `
+      <div class="note">
+        <p>${note}</p>
+        <div class="actions">
+          <button class="edit-btn" onclick="editNote(${index})">Edit</button>
+          <button class="delete-btn" onclick="deleteNote(${index})">Delete</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// UPDATE
+function editNote(index) {
+  document.getElementById("noteInput").value = notes[index];
+  editIndex = index;
+}
+
+// DELETE
+function deleteNote(index) {
+  if (confirm("Are you sure?")) {
+    notes.splice(index, 1);
+    displayNotes();
+  }
+}
+</script>
+
+</body>
+</html>
